@@ -1,0 +1,14 @@
+{
+  "name": "cloud-disk-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "百度网盘整理与本地上传桌面版",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "desktop": "electron .",
+    "desktop:dev": "ELECTRON_ENABLE_LOGGING=1 electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}

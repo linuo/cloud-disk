@@ -1,0 +1,18 @@
+# Copy this file to config.toml and fill in the Baidu Open Platform values.
+[baidu]
+app_key = ""
+secret_key = ""
+access_token = ""
+# This must exactly match the redirect URI configured for your Baidu app.
+# The MVP asks you to paste the returned authorization code into the terminal.
+redirect_uri = "oob"
+remote_root = "/tmp"
+mcp_server_dir = "vendor/baidu-netdisk-mcp/src/baidu-netdisk"
+
+[watcher]
+inbox = "inbox"
+stable_seconds = 10
+poll_seconds = 2
+retry_seconds = 60
+retention_days = 7
+staging = "staging"

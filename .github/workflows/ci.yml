@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Python compile check
+        run: python3 -m compileall -q cloud_disk tests
+
+      - name: Python unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: JavaScript syntax check
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path("cloud_disk/dashboard.py").read_text(encoding="utf-8")
+          start = text.find("<script>") + len("<script>")
+          end = text.find("</script>", start)
+          if start < len("<script>") or end < 0:
+              raise SystemExit("Cannot find organizer script block")
+          Path("/tmp/cloud_disk_organizer.js").write_text(text[start:end], encoding="utf-8")
+          PY
+          node --check /tmp/cloud_disk_organizer.js
+          node --check electron/main.cjs
+

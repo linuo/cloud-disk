@@ -1,0 +1,36 @@
+# Local secrets
+config.toml
+.env
+.env.*
+
+# Runtime data
+.cloud-disk/
+staging/
+inbox/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / Electron
+node_modules/
+dist/
+out/
+npm-debug.log*
+
+# Vendor dependency environments
+vendor/
+vendor/baidu-netdisk-mcp/src/baidu-netdisk/.venv/
+
+# macOS / editor
+.DS_Store
+.claude/
+*.swp
+*.swo
